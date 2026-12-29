@@ -177,8 +177,8 @@ nav{box-shadow:0 10px 34px rgba(0,0,0,.35)}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
 .mclose{background:var(--card);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.mitem{border-radius:14px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);border:1px solid var(--line)}
-.mitem small{font-weight:600;opacity:.85;text-shadow:none;font-size:.78rem;margin-top:6px}
+.mitem{border-radius:14px;padding:0;overflow:hidden;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);border:1px solid var(--line)}
+.mitem img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}.mitem figcaption{padding:10px 12px;font-size:.92rem}.mitem small{font-weight:600;opacity:.85;text-shadow:none;font-size:.78rem;margin-top:6px}
 @media(max-width:600px){#modal{padding:10px}.mbox{padding:18px;margin:8px auto}.mgrid{grid-template-columns:1fr 1fr;gap:10px}.mitem{min-height:96px;font-size:.9rem;padding:12px}}
 </style>
 </head>
@@ -396,7 +396,7 @@ const grads=['linear-gradient(135deg,#ff3b57,#7a0c1e)','linear-gradient(135deg,#
 const modal=document.getElementById('modal'),mgrid=document.getElementById('mgrid');
 function openSamples(cat){const d=SAMPLES[cat];if(!d)return;
 document.getElementById('mtitle').textContent=d.t;
-mgrid.innerHTML=d.items.map((x,i)=>'<div class="mitem" style="background:'+grads[i%grads.length]+'">'+x+'<small>Sample '+(i+1)+' / '+d.items.length+'</small></div>').join('');
+mgrid.innerHTML=d.items.map((x,i)=>'<figure class="mitem" style="margin:0"><img src="samples/'+cat+'-'+(i+1)+'.svg" alt="'+x.replace(/"/g,'')+' sample" loading="eager" decoding="async" width="640" height="360"><figcaption>'+x+'<small>Sample '+(i+1)+' / '+d.items.length+'</small></figcaption></figure>').join('');
 modal.classList.add('open');document.body.style.overflow='hidden'}
 function closeSamples(){modal.classList.remove('open');document.body.style.overflow=''}
 document.querySelectorAll('.svc').forEach(c=>{c.addEventListener('click',()=>openSamples(c.dataset.cat));
