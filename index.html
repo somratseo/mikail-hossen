@@ -169,6 +169,17 @@ nav{box-shadow:0 10px 34px rgba(0,0,0,.35)}
 .t3{background:linear-gradient(135deg,#4f7cff,#101d4d)}
 .t4{background:linear-gradient(135deg,#12b76a,#063d24)}
 @media(max-width:820px){.samples{grid-template-columns:1fr}.thumb{font-size:1.3rem}}
+
+.svc{cursor:pointer}.svc .see{display:inline-block;margin-top:12px;color:var(--b);font-weight:700;font-size:.88rem}
+#modal{position:fixed;inset:0;background:rgba(3,6,14,.88);backdrop-filter:blur(8px);z-index:300;display:none;overflow:auto;padding:18px}
+#modal.open{display:block}
+.mbox{max-width:980px;margin:24px auto;background:#0b1122;border:1px solid var(--line);border-radius:24px;padding:26px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.mclose{background:var(--card);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mitem{border-radius:14px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);border:1px solid var(--line)}
+.mitem small{font-weight:600;opacity:.85;text-shadow:none;font-size:.78rem;margin-top:6px}
+@media(max-width:600px){#modal{padding:10px}.mbox{padding:18px;margin:8px auto}.mgrid{grid-template-columns:1fr 1fr;gap:10px}.mitem{min-height:96px;font-size:.9rem;padding:12px}}
 </style>
 </head>
 <body>
@@ -222,11 +233,11 @@ nav{box-shadow:0 10px 34px rgba(0,0,0,.35)}
 <h2>What I will do for you</h2>
 <p class="sub">Complete growth services for YouTube channels — from the first keyword to a channel that runs like a brand.</p>
 <div class="grid">
-<div class="card"><div class="ico">🔍</div><h3>YouTube SEO</h3><p>Keyword research and full optimization so your videos rank in YouTube search and suggested videos — titles, tags, descriptions, end screens and playlists.</p></div>
-<div class="card"><div class="ico">🖼️</div><h3>Thumbnail Design</h3><p>Bold, clean, click-worthy thumbnails that stand out in the feed and raise your click-through rate.</p></div>
-<div class="card"><div class="ico">⚙️</div><h3>Channel Setup & Branding</h3><p>Professional channel layout, branding, playlists and settings — done right from day one, for any channel type.</p></div>
-<div class="card"><div class="ico">📣</div><h3>Social Media Marketing</h3><p>Facebook and Instagram promotion and ad campaigns that bring real viewers, leads and subscribers.</p></div>
-<div class="card"><div class="ico">📊</div><h3>Growth Strategy & Reports</h3><p>Competitor analysis, content planning and clear weekly SEO reports so you always know what is working.</p></div>
+<div class="card svc" data-cat="ytseo" tabindex="0" role="button" aria-label="See YouTube SEO samples"><div class="ico">🔍</div><h3>YouTube SEO</h3><p>Keyword research and full optimization so your videos rank in YouTube search and suggested videos — titles, tags, descriptions, end screens and playlists.</p><span class="see">Tap to see samples →</span></div>
+<div class="card svc" data-cat="thumb" tabindex="0" role="button" aria-label="See Thumbnail Design samples"><div class="ico">🖼️</div><h3>Thumbnail Design</h3><p>Bold, clean, click-worthy thumbnails that stand out in the feed and raise your click-through rate.</p><span class="see">Tap to see samples →</span></div>
+<div class="card svc" data-cat="setup" tabindex="0" role="button" aria-label="See Channel Setup & Branding samples"><div class="ico">⚙️</div><h3>Channel Setup & Branding</h3><p>Professional channel layout, branding, playlists and settings — done right from day one, for any channel type.</p><span class="see">Tap to see samples →</span></div>
+<div class="card svc" data-cat="social" tabindex="0" role="button" aria-label="See Social Media Marketing samples"><div class="ico">📣</div><h3>Social Media Marketing</h3><p>Facebook and Instagram promotion and ad campaigns that bring real viewers, leads and subscribers.</p><span class="see">Tap to see samples →</span></div>
+<div class="card svc" data-cat="growth" tabindex="0" role="button" aria-label="See Growth Strategy & Reports samples"><div class="ico">📊</div><h3>Growth Strategy & Reports</h3><p>Competitor analysis, content planning and clear weekly SEO reports so you always know what is working.</p></div>
 </div>
 </section>
 
@@ -368,6 +379,31 @@ const secs=[...document.querySelectorAll('section[id]')];
 addEventListener('scroll',()=>{let cur='';secs.forEach(x=>{if(x.getBoundingClientRect().top<160)cur=x.id});
 document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))},{passive:true});
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Work samples"><div class="mbox">
+<div class="mhead"><h2 id="mtitle" style="margin:0">Samples</h2><button class="mclose" id="mclose" aria-label="Close">✕</button></div>
+<p class="sub" style="margin-bottom:18px">Sample work in this category — style examples made by me, labeled as samples.</p>
+<div class="mgrid" id="mgrid"></div></div></div>
+<script>
+const SAMPLES={
+ytseo:{t:'YouTube SEO Samples',items:['How Chocolate Is Made | Factory Process','What If Earth Stopped Spinning?','5 Mistakes Killing Your Views','How Pencils Are Made Step by Step','Why Nobody Clicks Your Videos','Best Camera Settings for Beginners','How Soap Is Made in a Factory','What If the Sun Disappeared?','Titles That Get Clicks — Full Guide','Keyword Research for Small Channels','How Glass Bottles Are Made','Grow From 0 Subscribers — Roadmap']},
+thumb:{t:'Thumbnail Design Samples',items:['I TRIED IT 30 DAYS!','HOW IT IS MADE?','WHAT IF...?','5 BIG MISTAKES','BEFORE → AFTER','NOBODY TELLS YOU','STOP DOING THIS','FULL PROCESS','SHOCKING RESULT','BEGINNER GUIDE','SECRET TRICK','DAY 1 vs DAY 30']},
+setup:{t:'Channel Setup Samples',items:['Channel Banner + Logo Kit','About Section Writing','Playlist Structure','Channel Trailer Script','Home Layout Sections','Watermark + End Screen','Profile Branding Colors','Upload Defaults Setup','Community Tab Plan','Channel Keywords Setup','Featured Sections','Brand Voice Guide']},
+social:{t:'Social Media Samples',items:['Instagram Reel Hook 1','Facebook Page Post Design','Motion Graphics Reel','Carousel Post — 5 Tips','Story Poll Design','Profile Bio Writing','Highlight Covers','Reel Caption + Hashtags','Page Cover Design','Weekly Content Plan','Engagement Comment Style','Viral Hook Reel']},
+growth:{t:'Growth Strategy Samples',items:['Competitor Analysis Report','30-Day Content Calendar','CTR Improvement Plan','Retention Graph Review','Weekly SEO Report','Topic Cluster Plan','Upload Schedule Plan','Audience Insight Summary','Thumbnail A/B Test Plan','Search vs Suggested Audit','Milestone Roadmap','Monthly Growth Review']}
+};
+const grads=['linear-gradient(135deg,#ff3b57,#7a0c1e)','linear-gradient(135deg,#ffb02e,#8a4b00)','linear-gradient(135deg,#4f7cff,#101d4d)','linear-gradient(135deg,#12b76a,#063d24)','linear-gradient(135deg,#9b5cff,#2a0a5e)','linear-gradient(135deg,#00b8d9,#04384d)'];
+const modal=document.getElementById('modal'),mgrid=document.getElementById('mgrid');
+function openSamples(cat){const d=SAMPLES[cat];if(!d)return;
+document.getElementById('mtitle').textContent=d.t;
+mgrid.innerHTML=d.items.map((x,i)=>'<div class="mitem" style="background:'+grads[i%grads.length]+'">'+x+'<small>Sample '+(i+1)+' / '+d.items.length+'</small></div>').join('');
+modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeSamples(){modal.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.svc').forEach(c=>{c.addEventListener('click',()=>openSamples(c.dataset.cat));
+c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSamples(c.dataset.cat)}})});
+document.getElementById('mclose').onclick=closeSamples;
+modal.addEventListener('click',e=>{if(e.target===modal)closeSamples()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSamples()});
 </script>
 </body>
 </html>
