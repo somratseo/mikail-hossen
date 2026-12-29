@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somratseo.github.io/mikail-hossen/sitemap.xml
