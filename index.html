@@ -180,6 +180,12 @@ nav{box-shadow:0 10px 34px rgba(0,0,0,.35)}
 .mitem{border-radius:14px;padding:0;overflow:hidden;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);border:1px solid var(--line)}
 .mitem img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}.mitem figcaption{padding:10px 12px;font-size:.92rem}.mitem small{font-weight:600;opacity:.85;text-shadow:none;font-size:.78rem;margin-top:6px}
 @media(max-width:600px){#modal{padding:10px}.mbox{padding:18px;margin:8px auto}.mgrid{grid-template-columns:1fr 1fr;gap:10px}.mitem{min-height:96px;font-size:.9rem;padding:12px}}
+.samples .thumb img,.mitem img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.8);object-fit:contain}
+#lbclose{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,24,40,.9);color:#fff;font-size:22px;cursor:pointer;z-index:501}
+#lbcap{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:700;text-shadow:0 2px 10px #000;padding:0 16px}
 </style>
 </head>
 <body>
@@ -381,6 +387,7 @@ addEventListener('scroll',()=>{let cur='';secs.forEach(x=>{if(x.getBoundingClien
 document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))},{passive:true});
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Full picture"><button id="lbclose" aria-label="Close">✕</button><img id="lbimg" alt=""><div id="lbcap"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Work samples"><div class="mbox">
 <div class="mhead"><h2 id="mtitle" style="margin:0">Samples</h2><button class="mclose" id="mclose" aria-label="Close">✕</button></div>
 <p class="sub" style="margin-bottom:18px">Sample work in this category — style examples made by me, labeled as samples.</p>
@@ -404,7 +411,14 @@ document.querySelectorAll('.svc').forEach(c=>{c.addEventListener('click',()=>ope
 c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSamples(c.dataset.cat)}})});
 document.getElementById('mclose').onclick=closeSamples;
 modal.addEventListener('click',e=>{if(e.target===modal)closeSamples()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSamples()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('lightbox').classList.contains('open'))closeSamples()});
+const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+function openLB(img){lbimg.src=img.currentSrc||img.src;lbimg.alt=img.alt||'';const f=img.closest('figure');lbcap.textContent=(f&&f.querySelector('figcaption'))?f.querySelector('figcaption').textContent:'';lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('open');lbimg.removeAttribute('src');if(!modal.classList.contains('open'))document.body.style.overflow=''}
+document.addEventListener('click',e=>{const img=e.target.closest('.samples .thumb img,.mitem img');if(img){e.preventDefault();openLB(img)}});
+document.getElementById('lbclose').onclick=e=>{e.stopPropagation();closeLB()};
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLB()});
 </script>
 </body>
 </html>
