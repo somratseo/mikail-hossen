@@ -394,9 +394,9 @@ growth:{t:'Growth Strategy Samples',items:['Competitor Analysis Report','30-Day 
 };
 const grads=['linear-gradient(135deg,#ff3b57,#7a0c1e)','linear-gradient(135deg,#ffb02e,#8a4b00)','linear-gradient(135deg,#4f7cff,#101d4d)','linear-gradient(135deg,#12b76a,#063d24)','linear-gradient(135deg,#9b5cff,#2a0a5e)','linear-gradient(135deg,#00b8d9,#04384d)'];
 const modal=document.getElementById('modal'),mgrid=document.getElementById('mgrid');
-function openSamples(cat){const d=SAMPLES[cat];if(!d)return;
+function openSamples(cat){const d=SAMPLES[cat];if(!d)return; if(!window.SAMPLE_IMGS){const sc=document.createElement('script');sc.src='samples.js?v=2';sc.onload=()=>openSamples(cat);document.head.appendChild(sc); document.getElementById('mtitle').textContent=d.t; mgrid.innerHTML='<p style="color:#fff">Loading pictures…</p>'; modal.classList.add('open'); return;}
 document.getElementById('mtitle').textContent=d.t;
-mgrid.innerHTML=d.items.map((x,i)=>'<figure class="mitem" style="margin:0"><img src="samples/'+cat+'-'+(i+1)+'.svg" alt="'+x.replace(/"/g,'')+' sample" loading="eager" decoding="async" width="640" height="360"><figcaption>'+x+'<small>Sample '+(i+1)+' / '+d.items.length+'</small></figcaption></figure>').join('');
+mgrid.innerHTML=d.items.map((x,i)=>'<figure class="mitem" style="margin:0"><img src="'+((window.SAMPLE_IMGS&&window.SAMPLE_IMGS[cat]&&window.SAMPLE_IMGS[cat][i])||('samples/'+cat+'-'+(i+1)+'.svg'))+'" alt="'+x.replace(/"/g,'')+' sample" loading="eager" decoding="async" width="640" height="360"><figcaption>'+x+'<small>Sample '+(i+1)+' / '+d.items.length+'</small></figcaption></figure>').join('');
 modal.classList.add('open');document.body.style.overflow='hidden'}
 function closeSamples(){modal.classList.remove('open');document.body.style.overflow=''}
 document.querySelectorAll('.svc').forEach(c=>{c.addEventListener('click',()=>openSamples(c.dataset.cat));
